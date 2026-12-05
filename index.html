@@ -1058,7 +1058,7 @@ function vistaGruppi(){
       const fatte = DB.lezioni.filter(l=>l.gruppoId===g.id && l.stato==='fatta').length;
       const prog = DB.lezioni.filter(l=>l.gruppoId===g.id && l.stato==='programmata').length;
       return `<div class="item"><div><div class="t">${esc(g.nome)}</div><div class="s">${NIVEL_LABEL[g.livello]} · ${EDAD_LABEL[g.eta]} · ${g.allievi.length} élèves${g.orario?' · '+esc(g.orario):''}</div>
-        <div class="s"><span class="chip fatta">${fatte} fatte</span><span class="chip prog">${prog} programmate</span></div></div>
+        <div class="s"><span class="chip fatta">${fatte} faits</span><span class="chip prog">${prog} programmés</span></div></div>
         <button class="btn-secondary btn-mini" data-open="${g.id}">Ouvrir</button></div>`;}).join('') : '<div class="empty-msg">Tu n’as pas encore de groupe. Crée-en un ci-dessous : il suffit d’un nom et du nom des élèves.</div>'}</div></div>
     ${formGruppo(null)}`;
   m.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>{ gruppoAperto=b.dataset.open; vistaGruppi(); window.scrollTo(0,0); }));
